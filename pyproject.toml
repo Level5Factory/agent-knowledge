@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-knowledge"
+dynamic = ["version"]
+description = "What is known about the outside world, for AI agents: short statements with their sources, and a day to look again."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-*"]
+dependencies = []
+
+[project.scripts]
+agent-knowledge = "agent_knowledge.cli:main"
+
+[project.urls]
+Source = "https://github.com/Level5Factory/agent-knowledge"
+
+[tool.setuptools]
+packages = ["agent_knowledge", "agent_knowledge.library_files"]
+
+# The library is part of the package, so that one install brings both. In the repository it lies at the top, for readers.
+[tool.setuptools.package-dir]
+agent_knowledge = "src/agent_knowledge"
+"agent_knowledge.library_files" = "library"
+
+[tool.setuptools.dynamic]
+version = { attr = "agent_knowledge.__version__" }
+
+[tool.setuptools.package-data]
+agent_knowledge = ["py.typed"]
+"agent_knowledge.library_files" = ["**/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.mypy]
+strict = true
+mypy_path = "src"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]

@@ -1,0 +1,17 @@
+# How good the library and its tools have to stay. A change that makes a number worse says beside it what that buys.
+
+# Over MCP, the tool and its use stand in every prompt.
+tool = 800 # characters
+
+# The search, at most one worse than what it reaches, because a word more or less in an entry moves these numbers.
+# Out of 21 questions that the library can answer, and 29 that it can't. The search was tuned on these.
+[search.first]
+found = 15
+found_or_near = 18
+answered = 7
+
+# Out of 24 and 11, on which it was not tuned.
+[search.second]
+found = 16
+found_or_near = 20
+answered = 4
