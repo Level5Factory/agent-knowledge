@@ -41,11 +41,11 @@ Nobody has to import anybody. The parts meet in files of the [Open Knowledge For
 
 - **Memory:** take an `https` address of an entry as a source, as it does today with any address. Run `agent-knowledge cited` over its folder in its own reviews. Leave facts about the outside world out, or cite them.
 - **Cognition:** when it comes to load knowledge from folders in this format, treat ours as one of them, pinned to a version, and pass on `x-agent-knowledge-kind` and `x-agent-knowledge-limits` with the text. Until then, the command and the MCP tool do. Its command `bench`, which compares agents on tasks with a known answer, is what we want to use to see whether knowledge helps.
-- **Context:** say how much room an answer may take (`--budget`), and what it needs from `find --json` that is not there.
+- **Context:** make the last cut, and say what it needs from `find --json` that is not there. It starts no other tool: whoever runs the agent asks each one, for as much as the whole budget allows (`--budget`).
 
 ### Still open
 
-- **Who builds a prompt within a budget.** Cognition does so today, and it is what Context is for. For Agent Knowledge it makes no difference who calls.
+- **Who builds a prompt within a budget.** Cognition does so today, and it is what Context is for. Proposed, and not decided: Cognition keeps a simple choice of its own, and Context is an optional part behind the same interface. For Agent Knowledge it makes no difference who calls.
 - **What an answer should fit.** The other three may say for which stage of the work, role, task or situation something is meant. A fact about the outside world is the same for all of these, so `find` doesn't ask for them. If a log shows that this brings the wrong entries, it will.
 
 ## Why a library at all, and when not
