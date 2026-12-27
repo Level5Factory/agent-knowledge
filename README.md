@@ -50,6 +50,8 @@ Before you search the web for a fact about AI models, agents or their tools, run
 What you see for yourself beats what it says; if they differ, say so.
 ```
 
+**In the cloud**, where each session starts in an empty container: put the line with `uv tool install` into the setup of that environment. It takes about three seconds and 0.6 MB, and has to reach GitHub. A question then takes [about 0.1 seconds](docs/QUALITY.md#5-what-does-it-take-to-run), and nothing runs in between.
+
 **Over the Model Context Protocol:** most programs for agents take this in their settings. It offers one tool, `find`, which only reads.
 
 ```json

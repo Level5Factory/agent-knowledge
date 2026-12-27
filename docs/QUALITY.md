@@ -13,6 +13,7 @@ Whether this library is any good, by numbers where there are some, and said plai
 | 5 | Does it stay right? | Not known. The first look is due in March 2027 |
 | 6 | Do entries contradict each other? | Not counted yet |
 | 7 | [Is it worth its upkeep?](#4-is-it-worth-its-upkeep) | Not known, and doubtful until it is used |
+| 8 | [What does it take to run?](#5-what-does-it-take-to-run) | Little: about 0.1 seconds and 22 MB for a question, 800 characters at the start of a prompt, and mostly under 2,500 for an answer |
 
 ## 1 Does it help an agent?
 
@@ -86,6 +87,24 @@ Every entry was written from notes that another reader had already compared with
 Not known. An entry takes tokens when it is written, when it is checked, and each time that somebody looks at it again. It spares some whenever it takes the place of a search. So an entry that nobody asks for takes more than it brings, and that is why nothing is collected in advance. What a wrong answer costs isn't in this sum, and it may well weigh more than all the rest.
 
 For a library of your own, set three numbers against each other: what an entry takes until it is right, what a look at it takes, and what it spares for each question.
+
+## 5 What does it take to run?
+
+Measured in a container with four processors in the cloud, as agents get one for a single session. Only one of the processors is at work:
+
+| What | Tokens, as characters | Time | Memory |
+| --- | --- | --- | --- |
+| Install it from GitHub, with nothing there before | - | 2.2 to 2.7 s | 0.6 MB of disk |
+| Start Python alone, to compare | - | 0.03 s | 22 MB |
+| Ask with `find` | half of the answers under 1,300, nine of ten under 2,500, the longest 2,900 | 0.1 s | 22 MB |
+| Offer it over MCP | 777, once for each session | 0.1 s to start | 22 MB |
+| Each question over MCP | as with `find` | 0.02 s | the same |
+| Offer it in a file with instructions | 190, once for each session | - | - |
+| `cited` for a repository of 175 files | a line for each entry that fell | 0.1 s | 20 MB |
+| `find` in a library of 360 entries | as above | 0.3 s | 23 MB |
+| `find` in a library of 1,800 entries | as above | 1.4 s | 31 MB |
+
+Four characters are about one token in English. Nothing runs between two questions, unless a client keeps the MCP server open, and nothing has to be kept but the log, if you want one. `python bench/cost.py` measures time, memory and characters again.
 
 ## The tool itself
 

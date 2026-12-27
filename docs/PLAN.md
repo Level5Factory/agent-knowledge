@@ -2,7 +2,7 @@
 
 Agent Knowledge, [Agent Memory](https://github.com/Level5Factory/agent-memory), Agent Context and [Agent Cognition](https://github.com/Level5Factory/agent-cognition) help the same agents. Agent Context has nothing to use yet; the others have a first version. This page says what each one owns, what they hand to each other, and in which order Agent Knowledge is built. Any agent from any lab can use each part, with or without the others.
 
-**State on 27 December 2026: a proposal.** Two things are given: the four are planned together, and any agent from any lab can use Agent Knowledge. Everything else here is our choice and open to change. Where a statement needs a source, it leads to an entry of the [library](../library/index.md), which says how it is known.
+**State on 27 December 2026: a proposal.** Three things are given: the four are planned together, any agent from any lab can use Agent Knowledge, and each part works in a short session in the cloud without taking many tokens or much computing, with a way to move heavy work to a server or a sandbox if that is ever needed. Everything else here is our choice and open to change. Where a statement needs a source, it leads to an entry of the [library](../library/index.md), which says how it is known.
 
 ## Who owns what
 
@@ -42,6 +42,14 @@ Nobody has to import anybody. The parts meet in files of the [Open Knowledge For
 - **Memory:** take an `https` address of an entry as a source, as it does today with any address. Run `agent-knowledge cited` over its folder in its own reviews. Leave facts about the outside world out, or cite them.
 - **Cognition:** when it comes to load knowledge from folders in this format, treat ours as one of them, pinned to a version, and pass on `x-agent-knowledge-kind` and `x-agent-knowledge-limits` with the text. Until then, the command and the MCP tool do. Its command `bench`, which compares agents on tasks with a known answer, is what we want to use to see whether knowledge helps.
 - **Context:** make the last cut, and say what it needs from `find --json` that is not there. It starts no other tool: whoever runs the agent asks each one, for as much as the whole budget allows (`--budget`).
+
+### What would be worth moving to a server or a sandbox
+
+Of Agent Knowledge, nothing today. [A question takes about 0.1 seconds and 22 MB](QUALITY.md#5-what-does-it-take-to-run), a third of which is the start of Python. A server elsewhere would add a way over the network, a login and something to keep running, and it would save no token, because the answer is the same.
+
+- **The heavy work is not in the tool.** Tests run on GitHub's machines already. Checking entries is the work of an agent that reads pages, and it can do that in any session, on any day, because all it needs and leaves behind is in Git.
+- **What would change this:** a library of some thousand entries, where a question takes seconds because each one reads all files, or search by meaning, which needs a model. For the first, the MCP server would keep the library in memory before anything moves.
+- **If the four get one common way to move work**, Agent Knowledge takes it. It needs no other one of its own: `find` is one call with text in and text out, and holds no state.
 
 ### Still open
 
