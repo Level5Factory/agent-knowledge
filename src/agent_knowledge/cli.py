@@ -1,6 +1,7 @@
 """The command line."""
 
 import argparse
+import errno
 import json
 import os
 import sys
@@ -35,14 +36,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         code = run(given)
         sys.stdout.flush()
         return code
-    except BrokenPipeError:  # whoever reads has enough
-        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
-        return NOT_DONE
     except (OSError, NoLibrary) as error:
+        if _has_enough(error):
+            os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+            return NOT_DONE
         return _fail(str(error))
     except Exception:  # Python itself would end with 1, which is an answer here
         traceback.print_exc()
         return _fail("this is a fault in the tool, so please report it")
+
+
+def _has_enough(error: Exception) -> bool:
+    """Whether whoever reads the output has closed it.  Windows says then only that an argument is invalid."""
+    return isinstance(error, OSError) and error.errno in (errno.EPIPE, errno.EINVAL) and error.filename is None
 
 
 def here() -> Path:

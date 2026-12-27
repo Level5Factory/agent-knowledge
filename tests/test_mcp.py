@@ -73,7 +73,7 @@ def test_several_messages_at_once_get_several_answers(root: Path) -> None:
     ("message", "code"),
     [
         ("{", -32700),
-        ("[" * 100_000, -32700),
+        pytest.param("[" * 100_000, -32700, id="nested too deep"),
         ([], -32600),
         ({"id": 1}, -32600),
         ({"id": None, "method": "ping"}, -32600),
@@ -102,7 +102,7 @@ def test_what_is_wrong_gets_an_error_and_ends_nothing(root: Path, message: Any, 
     "more", [{"question": None}, {"question": " "}, {"budget": 0}, {"budget": True}, {"budget": 1.5}, {"x": 1}]
 )
 def test_wrong_arguments_are_told_to_the_model(root: Path, more: dict[str, Any]) -> None:
-    (answer,) = say(root, find(meta=MODERN, **{"question": "herons"} | more))
+    (answer,) = say(root, ask("tools/call", meta=MODERN, name="find", arguments={"question": "herons"} | more))
     assert answer["result"]["isError"]
 
 

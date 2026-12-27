@@ -1,5 +1,7 @@
 """The commands, with the difference between "no" and "could not look"."""
 
+import errno
+import io
 import json
 import os
 import subprocess
@@ -204,6 +206,30 @@ def test_a_reader_that_stops_early_gets_no_traceback(root: Path) -> None:
     done = subprocess.run(command, stdout=write, stderr=subprocess.PIPE, text=True)
     os.close(write)
     assert (done.returncode, done.stderr) == (2, "")
+
+
+@pytest.mark.parametrize("why", [errno.EPIPE, errno.EINVAL])  # on Linux, and on Windows
+def test_a_closed_output_is_no_fault_of_a_file(
+    root: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], why: int
+) -> None:
+    with (tmp_path / "out").open("w") as out:
+        monkeypatch.setattr(sys, "stdout", Closed(out.fileno(), why))
+        assert run(root, "find", *AT, "herons") == 2
+    assert capsys.readouterr().err == ""
+
+
+class Closed(io.StringIO):
+    """An output that nobody reads any more."""
+
+    def __init__(self, file: int, why: int) -> None:
+        super().__init__()
+        self.file, self.why = file, why
+
+    def fileno(self) -> int:
+        return self.file
+
+    def flush(self) -> None:
+        raise OSError(self.why, "as the system says it")
 
 
 def test_a_log_takes_any_text_and_costs_no_answer(

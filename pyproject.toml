@@ -39,7 +39,7 @@ pythonpath = ["."]
 
 [tool.mypy]
 strict = true
-mypy_path = "src"
+mypy_path = "src:tests"
 
 [tool.ruff]
 line-length = 120
