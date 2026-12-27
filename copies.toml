@@ -1,0 +1,7 @@
+# This file is an equal copy from another repository: the reader and writer of the Open Knowledge Format, so that every
+# package here reads a file in the same way. Change it there.
+# Guide: https://github.com/Level5Factory/common-agent-infrastructure-operations/blob/main/docs/copies.md
+[memory]
+from = "https://github.com/Level5Factory/agent-memory"
+commit = "6e6b00b588122bde78ee6bb5f899f5c3de9c9b59"
+files = ["src/agent_memory/okf.py -> src/agent_knowledge/okf.py"]
