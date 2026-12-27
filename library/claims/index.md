@@ -15,6 +15,7 @@
 * [Two small models filled the gaps in the material they were given, and one instruction mostly stopped it](gaps-filled-silently.md) - retrieval, prompts
 * [Gemini caches the start of a prompt by itself from 2,048 or 4,096 tokens on, depending on the model](gemini-cache-minimum.md) - prompt-caching, cost
 * [Gemini CLI reads GEMINI.md, and takes other names such as AGENTS.md only from its settings](gemini-cli-file.md) - context-files, tools
+* [For simple facts, plain retrieval did better than six of seven systems that search over a graph, for fewer tokens where the paper counts them](graph-search-simple-facts.md) - retrieval, cost
 * [Between 3 and 13% of the addresses that ten models with web search cited had never existed, as far as can be told](invented-addresses.md) - citations
 * [Keyword search answered about as well as an agent that searches the files itself, for a fortieth of the tokens](keyword-search-cheaper.md) - retrieval, cost
 * [Keyword search looks far better on questions that its own author wrote than on those of other people](keyword-search-outsiders.md) - retrieval, tests
@@ -23,6 +24,7 @@
 * [One sentence made coding agents go by the code when their instruction file was out of date](observed-code-rule.md) - context-files, freshness
 * [OKF 0.3 has fields for sources, checks, freshness and replacement, but none for contradiction or for how a statement is known](okf-3-fields.md) - formats
 * [The package okf-runtime reads and queries folders in OKF 0.3, over the command line and MCP, but describes no way to write them](okf-runtime-reads.md) - tools, formats
+* [An ontology put in order by hand helped models to answer questions about data files, and one that agents built by themselves didn't](ontologies-built-by-agents.md) - knowledge, agents
 * [From GPT-5.6 on, OpenAI caches the start of a prompt by itself from 1,024 tokens on](openai-cache-minimum.md) - prompt-caching, cost
 * [OpenWiki ties statements to their evidence only in a wiki about a repository of code](openwiki-claims-code-only.md) - tools, knowledge
 * [One outdated document in the prompt turned about a third of the right answers of two small models wrong](outdated-document-flips.md) - freshness, retrieval
@@ -34,6 +36,7 @@
 * [Skills that were chosen for a task raise the pass rate of agents by about 17 points](skills-fitted-gain.md) - skills
 * [Skills help agents less when they have to find them among 34,000, and hardly or not at all when no fitting one is there](skills-found-gain.md) - skills, retrieval
 * [Some cheaper models judge citations about as well as the most expensive ones, but each has to be calibrated](small-models-check-citations.md) - citations, cost
+* [For complete lists and for finding what lacks something, typed records did far better than the same content as plain text, in a test by their maker](typed-records-lists.md) - knowledge, retrieval
 
 # Not confirmed yet
 

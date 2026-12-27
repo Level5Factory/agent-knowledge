@@ -78,10 +78,17 @@ def _home(root: Path) -> str:
         raise NoLibrary(f"the {LIST} of the library can't be read: {error}") from None
     if fields.get("okf_version") != okf.VERSION:
         raise NoLibrary(f'the {LIST} in {root} doesn\'t say okf_version: "{okf.VERSION}"')
+    # a later version may say there who may read the library, and this one would pass over it
+    if unknown := [name for name in fields if _ours(name) and name != HOME]:
+        raise NoLibrary(f"the {LIST} says {', '.join(unknown)}, which is misspelt or needs a newer agent-knowledge")
     home = fields.get(HOME, "")
     if not isinstance(home, str) or (home and not re.fullmatch(r"https://\S+/blob/[^/\s]+(/\S+)?(?<!\.md)", home)):
         raise NoLibrary(f"{HOME} is no address of a folder, such as https://github.com/acme/facts/blob/main/library")
     return home.rstrip("/")
+
+
+def _ours(name: str) -> bool:
+    return name.casefold().replace("_", "-").startswith("x-agent-know")
 
 
 def _files(root: Path, unread: dict[str, str]) -> Iterator[Path]:

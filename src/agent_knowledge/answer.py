@@ -178,7 +178,7 @@ def log(file: Path, question: str, answer: Answer, now: datetime) -> None:
 
 
 def size(text: str) -> int:
-    """How many tokens a text has at most, roughly.  Vendors count differently, so whoever asks makes the last cut."""
+    """How many tokens a text has, roughly.  Vendors count differently, so whoever asks makes the last cut."""
     return -(-len(text.encode("utf-8", "replace")) // 3)
 
 

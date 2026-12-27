@@ -2,12 +2,13 @@
 
 ## Should it be one?
 
-Write an entry only if all of these are true:
+Write an entry in the library of this repository only if all of these are true. For [one of your own](#a-library-of-your-own), the last three count.
 
-1. **It is about the outside world**, and a stranger can check it in a public source. What a project decided or tried belongs in its memory, and nothing private goes in here.
-2. **An agent can't easily see it for itself** while it works, or tends to remember it wrongly. A number that is spread over several pages, a measured result, or something that changed after models were trained is a good entry. What one obvious page says in its first line is not.
-3. **You had to look it up anyway.** Nothing is collected in advance.
-4. **`agent-knowledge find` doesn't have it.** If it does and is wrong, mend that entry.
+1. **A stranger can check it** in a public source. What a project decided or tried belongs in its memory, and nothing private goes in here.
+2. **It gives nothing away.** Would its being here tell a stranger what somebody works on in private? Then it belongs in a library of your own, even if the fact itself is public.
+3. **An agent can't easily see it for itself** while it works, or tends to remember it wrongly. A number that is spread over several pages, a measured result, or something that changed after models were trained is a good entry. What one obvious page says in its first line is not.
+4. **You had to look it up anyway.** Nothing is collected in advance.
+5. **`agent-knowledge find` doesn't have it.** If it does and is wrong, mend that entry.
 
 ## Write it
 
@@ -86,10 +87,12 @@ x-agent-knowledge-home: "https://github.com/acme/facts/blob/main/library"
 # Our facts
 ```
 
-`x-agent-knowledge-home` is the address under which the folder can be read on the web. `cited` needs it to know what cites you, and the other commands do without it. Give the folder to each command, after its name. After each change, write the lists anew and see what is wrong, and then ask:
+`x-agent-knowledge-home` is the address under which the folder can be read on the web. `cited` needs it to know what cites you, and the other commands do without it. A source needs an address with `https`, which may be one that only you can open. Give the folder to each command, after its name. After each change, write the lists anew and see what is wrong, and then ask:
 
 ```sh
 agent-knowledge lists --library library
 agent-knowledge check --library library
 agent-knowledge find --library library "How do herons sleep?"
 ```
+
+**Before anything confidential goes in:** what a command prints goes to the vendor of the model that asks, and the tool doesn't know yet which vendors may see what. [That comes next](PLAN.md#a-tool-and-its-libraries).

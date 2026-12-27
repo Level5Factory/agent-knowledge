@@ -1,6 +1,6 @@
 # Agent Knowledge
 
-What is known about the outside world, for AI agents of any vendor: short statements, each with its source, its limits and the day to look again.
+What is known, for AI agents of any vendor: short statements, each with its source, its limits and the day to look again. A library of them about AI agents and their tools is here for everybody. You can keep one of your own beside it, about your organization and your projects.
 
 Agents look the same things up again and again, and what they find is often half right: the page opens, but [it doesn't say what it is cited for](library/claims/cited-links-support.md). Here a statement counts only after a second reader, so far always another run of a language model, has compared it with its source. It stops counting when its day to look again has come.
 
@@ -12,7 +12,7 @@ Agents look the same things up again and again, and what they find is often half
 - Several projects repeat the same fact. You want to change it in one place, and each project to see for itself whether what it cites still holds.
 - You need to know whether a statement was measured, read or only assumed.
 
-It doesn't help with your own code, your own decisions or anything private. For those, see [who owns what](docs/PLAN.md#who-owns-what).
+It doesn't help with how your own code works, or with what you decided and tried. For those, see [who owns what](docs/PLAN.md#who-owns-what).
 
 ## Try it
 
@@ -58,7 +58,7 @@ What you see for yourself beats what it says; if they differ, say so.
 {"mcpServers": {"agent-knowledge": {"command": "agent-knowledge", "args": ["mcp"]}}}
 ```
 
-**In a program:** `agent-knowledge find --json` gives the `entries` that fit, what was `left_out` for lack of room, and the `nearest` if nothing fits well enough. In `entries` and `nearest`, what holds comes first, and then what fits best. Each entry says whether it `holds` and until when, its `doubts`, and a rough upper estimate of the `tokens` that its text takes. Where an entry is only named, its `text` is empty, and `agent-knowledge show` gives it. `not_covered` has the words of the question that none of the `entries` has, and says nothing if there are none. `problem` says what could not be read.
+**In a program:** `agent-knowledge find --json` gives the `entries` that fit, what was `left_out` for lack of room, and the `nearest` if nothing fits well enough. In `entries` and `nearest`, what holds comes first, and then what fits best. Each entry says whether it `holds` and until when, its `doubts`, and a [rough estimate](docs/QUALITY.md#5-what-does-it-take-to-run) of the `tokens` that its text takes. Where an entry is only named, its `text` is empty, and `agent-knowledge show` gives it. `not_covered` has the words of the question that none of the `entries` has, and says nothing if there are none. `problem` says what could not be read.
 
 **With neither:** point it to `https://github.com/Level5Factory/agent-knowledge/blob/main/library/index.md`.
 
@@ -76,11 +76,11 @@ agent-knowledge show mcp-stateless # with the days, and what rests on it
 
 ## Questions
 
-**Can I use it for a library of my own?** Yes, [this is how](docs/ENTRIES.md#a-library-of-your-own).
+**Can I use it for a library of my own?** Yes, [this is how](docs/ENTRIES.md#a-library-of-your-own). But whatever a command prints goes to the vendor of the model that asks, and [nothing in the tool stops that yet](docs/PLAN.md#a-tool-and-its-libraries). So keep out what your vendor may not see.
 
 **An entry is wrong, or I have a question or an idea.** [Open an issue](https://github.com/Level5Factory/agent-knowledge/issues/new/choose). For an entry, name it and say what you saw. Leave out anything private, and report a security problem [in private](https://github.com/Level5Factory/agent-knowledge/security/policy). To change something, open a pull request: [AGENTS.md](AGENTS.md) has the rules, for people as well.
 
-**How is it meant to go on?** See [docs/PLAN.md](docs/PLAN.md) for the plan and its gates, and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the design.
+**How is it meant to go on?** Next come libraries of your own that keep to what each vendor may see, and then [kinds of things and relations between them](docs/ONTOLOGY.md). See [docs/PLAN.md](docs/PLAN.md) for the plan and its gates, and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the design.
 
 **To remove it**, run `uv tool uninstall agent-knowledge` and take out the lines that you added.
 

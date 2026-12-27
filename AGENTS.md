@@ -1,10 +1,10 @@
 # Rules for agents and contributors working here
 
-What belongs here and what comes next is in [`docs/PLAN.md`](docs/PLAN.md), the design in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), how to write an entry in [`docs/ENTRIES.md`](docs/ENTRIES.md), and what is measured in [`docs/QUALITY.md`](docs/QUALITY.md).
+What belongs here and what comes next is in [`docs/PLAN.md`](docs/PLAN.md), the design in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), the proposal for kinds and relations in [`docs/ONTOLOGY.md`](docs/ONTOLOGY.md), how to write an entry in [`docs/ENTRIES.md`](docs/ENTRIES.md), and what is measured in [`docs/QUALITY.md`](docs/QUALITY.md).
 
 ## The library
 
-- **An entry has to earn its place.** It is about the outside world, a stranger can check it, an agent can't easily see it for itself, and somebody had to look it up anyway. Collect nothing in advance.
+- **An entry has to earn its place.** A stranger can check it, an agent can't easily see it for itself, and somebody had to look it up anyway. Its being here tells nobody what somebody works on in private. Collect nothing in advance.
 - **A second reader opens the source** and compares every number and statement before an entry becomes `stable`. The writer never confirms their own entry. What could not be opened stays a `draft`.
 - **Say what it doesn't show.** Mark what is measured, read, inferred, assumed or an opinion as such.
 - **An address never breaks.** An entry keeps its name for good. One that is replaced or withdrawn becomes `deprecated` and stays.

@@ -164,6 +164,8 @@ def test_what_lies_beside_the_folders_is_a_problem(tmp_path: Path) -> None:
         ('---\nokf_version: "0.2"\n---\n', "okf_version"),
         (f'---\nokf_version: "{okf.VERSION}"\n{OWN}home: here\n---\n', "is no address of a folder"),
         (f'---\nokf_version: "{okf.VERSION}"\n{OWN}home: "{HOME}/index.md"\n---\n', "is no address of a folder"),
+        (f'---\nokf_version: "{okf.VERSION}"\n{OWN}readers: "local"\n---\n', "needs a newer agent-knowledge"),
+        (f'---\nokf_version: "{okf.VERSION}"\nX-Agent_Knowledge-home: "{HOME}"\n---\n', "is misspelt"),
     ],
 )
 def test_a_folder_that_is_no_library_is_refused(tmp_path: Path, index: str | None, why: str) -> None:

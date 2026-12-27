@@ -7,9 +7,9 @@ Whether this library is any good, by numbers where there are some, and said plai
 | | Question | Now |
 | --- | --- | --- |
 | 1 | [Does it help an agent?](#1-does-it-help-an-agent) | A stronger model yes, where the library has the answer: 20 of 23 right, against 10 from memory and 17 with a web search that was cut short. A small one got 10, against 2 and 4, but may hold back what it knows where the library has nothing. Whether that helps on balance is open |
-| 2 | [Does it find the right entry?](#2-does-it-find-the-right-entry) | For 17 of 24 questions on which it was not tuned. For 4 more it is among the nearest |
+| 2 | [Does it find the right entry?](#2-does-it-find-the-right-entry) | For 17 of 24 questions on which it was not tuned. For 5 more it is among the nearest |
 | 3 | [Does it say when it has nothing?](#2-does-it-find-the-right-entry) | For 8 of 11 |
-| 4 | [Is an entry right when it is written?](#3-is-an-entry-right) | Not without a second reader: 22 of 34 had a fault |
+| 4 | [Is an entry right when it is written?](#3-is-an-entry-right) | Not without a second reader: 25 of 37 had a fault |
 | 5 | Does it stay right? | Not known. The first look is due in March 2027 |
 | 6 | Do entries contradict each other? | Not counted yet |
 | 7 | [Is it worth its upkeep?](#4-is-it-worth-its-upkeep) | Not known, and doubtful until it is used |
@@ -45,19 +45,19 @@ Agents sat two exams, each with nothing but what they know, with this library, a
 
 Agents that had not seen the library wrote questions that they would look up before a decision, in the fields that it is about. Another agent then said which entries answer each. The numbers that decide when `find` answers were chosen with the first 60 questions, and the next 51 tested them.
 
-**The second set is less new than it looks:** 16 of its 24 questions with an answer ask for an entry that a question of the first set also asked for. For these, `find` shows the right one in 13, and for the 8 others in 4. Both sets together ask for only 17 of the 36 entries.
+**The second set is less new than it looks:** 16 of its 24 questions with an answer ask for an entry that a question of the first set also asked for. For these, `find` shows the right one in 13, and for the 8 others in 4. Both sets together ask for only 17 of the 39 entries. Three of these came after the questions, and nobody has looked at which questions they help with, so they count as of no use.
 
 | Search | Right entry shown | Only among the nearest | Something shown though the library has nothing | Shown entries that are of use |
 | --- | --- | --- | --- | --- |
-| **`find`, on the second set** | 17 of 24 (71%) | 4 of 24 (17%) | 3 of 11 (27%) | 29 of 65 (45%) |
-| The same without the questions in the entries | 9 of 24 (38%) | 10 of 24 (42%) | 1 of 11 (9%) | 14 of 38 (37%) |
-| Plain search by words (BM25), the best three | 23 of 24 (96%) | - | 11 of 11 | 50 of 153 (33%) |
-| The same without the questions in the entries | 20 of 24 (83%) | - | 11 of 11 | 43 of 153 (28%) |
-| **`find`, on the first set, on which it was tuned** | 16 of 21 (76%) | 3 of 21 (14%) | 6 of 29 (21%) | 26 of 64 (41%) |
-| Plain search by words (BM25), the best three | 19 of 21 (90%) | - | 29 of 29 | 37 of 178 (21%) |
+| **`find`, on the second set** | 17 of 24 (71%) | 5 of 24 (21%) | 3 of 11 (27%) | 28 of 67 (42%) |
+| The same without the questions in the entries | 9 of 24 (38%) | 9 of 24 (38%) | 1 of 11 (9%) | 14 of 35 (40%) |
+| Plain search by words (BM25), the best three | 23 of 24 (96%) | - | 11 of 11 | 49 of 153 (32%) |
+| The same without the questions in the entries | 19 of 24 (79%) | - | 11 of 11 | 42 of 153 (27%) |
+| **`find`, on the first set, on which it was tuned** | 16 of 21 (76%) | 3 of 21 (14%) | 5 of 29 (17%) | 26 of 63 (41%) |
+| Plain search by words (BM25), the best three | 19 of 21 (90%) | - | 29 of 29 | 37 of 179 (21%) |
 
 - **Plain search finds more, because it always shows three entries**, also when the library has nothing. `find` shows something wrong far less often, and pays for that with right entries that it doesn't show as an answer. Which of the two serves agents better has not been tested.
-- **The questions that an entry carries** (`asked`) bring the right entry for 14 more of the 45 questions that have one. They also bring 22 more entries that are of no use, beside 25 more that are.
+- **The questions that an entry carries** (`asked`) bring the right entry for 14 more of the 45 questions that have one. They also bring 25 more entries that are of no use, beside 24 more that are.
 - **For 16 questions of the second set and 10 of the first, an entry helps only with a side.** They count only in the last column, where such an entry is "of use".
 - **Where nothing clearly answers, it shows one of the three nearest entries as such** and names the others. We thought of that after looking at both sets, so for this column neither is a fresh test.
 - **Something shown that doesn't answer** is mostly on a near subject.
@@ -76,10 +76,13 @@ Every entry was written from notes that another reader had already compared with
 | 2, after corrections, and two new ones | 26 | 17 (65%) | 9 (35%) | 0 |
 | 3, with one that had passed and was changed again | 10 | 5 | 5 | 0 |
 | 4 | 5 | 4 | 1 | 0 |
+| Three later entries, as first written | 3 | 0 | 3 | 0 |
+| The same, after corrections | 3 | 2 | 1 | 0 |
+| The last of them, once more | 1 | 1 | 0 | 0 |
 
 - **What was wrong** was mostly a condition that had been dropped, a number that belonged to another case, or a title that said more than the text. Only rarely was the number itself wrong.
 - **Correcting brings new mistakes.** So a corrected entry is compared again. In rounds 2 to 4, 15 of 41 comparisons still found something wrong.
-- **We stopped after four rounds.** The entry that was still wrong was corrected once more and stays a [draft](../library/claims/wiki-lookup-script.md), because nobody has compared it since. The other 35 hold. One of them, the review, was reworded later. It was compared twice more, and the first of these looks still found three statements that said too much.
+- **We stopped after four rounds.** The entry that was still wrong was corrected once more and stays a [draft](../library/claims/wiki-lookup-script.md), because nobody has compared it since. The other 35 of the first 36 hold. One of them, the review, was reworded later. It was compared twice more, and the first of these looks still found three statements that said too much.
 - **It is no proof that they are right.** All readers were models that read web pages through a tool that shortens them.
 
 ## 4 Is it worth its upkeep?
@@ -96,7 +99,7 @@ Measured in a container with four processors in the cloud, as agents get one for
 | --- | --- | --- | --- |
 | Install it from GitHub, with nothing there before | - | 2.2 to 2.7 s | 0.6 MB of disk |
 | Start Python alone, to compare | - | 0.03 s | 22 MB |
-| Ask with `find` | half of the answers under 1,300, nine of ten under 2,500, the longest 2,900 | 0.1 s | 22 MB |
+| Ask with `find` | half of the answers under 1,350, nine of ten under 2,500, the longest 2,900 | 0.1 s | 22 MB |
 | Offer it over MCP | 777, once for each session | 0.1 s to start | 22 MB |
 | Each question over MCP | as with `find` | 0.02 s | the same |
 | Offer it in a file with instructions | 190, once for each session | - | - |
@@ -104,7 +107,9 @@ Measured in a container with four processors in the cloud, as agents get one for
 | `find` in a library of 360 entries | as above | 0.3 s | 23 MB |
 | `find` in a library of 1,800 entries | as above | 1.4 s | 31 MB |
 
-Four characters are about one token in English. Nothing runs between two questions, unless a client keeps the MCP server open, and nothing has to be kept but the log, if you want one. `python bench/cost.py` measures time, memory and characters again.
+**How many tokens that is depends on the model.** We counted the 111 answers to our test questions. In the public tokenizers of seven models one token is 3.6 to 4.0 characters. The models that took our tests, whose vendor publishes no tokenizer, reported about one token for 2.3 to 2.8 characters, and some 200 more for each call of a tool. `--budget` and the numbers in `--json` count one token for three bytes. That is a quarter too many for the first and about a fifth too few for the second, so an answer of at most 1,000 tokens can take 1,200. For ids, hashes, logs and tables of numbers it is far too few with all of them: 0.4 to 0.7 of what they take. Our library has hardly any, but one of your own may.
+
+Nothing runs between two questions, unless a client keeps the MCP server open, and nothing has to be kept but the log, if you want one. `python bench/cost.py` measures time, memory and characters again.
 
 ## The tool itself
 
